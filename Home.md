@@ -1,4 +1,4 @@
-# Welcome to the minecraftctl wiki!
+# 欢迎你第一次使用minecraftctl, 请看这里
 
 由于控制参数自从[v1.0.1到目前](https://github.com/MemoryShadow/minecraftctl/compare/v1.0.1...master "点击查看")配置参数日益增多,故在此建立相关的说明文档
 
