@@ -20,6 +20,7 @@
 |BackupThread|Unsigned Int|`1`|备份所使用的线程数量(如果因为线程过多被杀，请调回来)|
 |BackupCompressLevel|0~9|`6`|备份文件的压缩质量(调整至更大会占用相当大的内存空间)
 |StopWaitTimeMax|Unsigned Int|`20`|关闭时等待的秒数(若是超过此时间服务器还没停止，就会强制杀死进程)
+|Language|String(I18n地区代码)|"zh-CN"|minecraftctl显示的语言
 |InstallPath|String(一条存在的路径)|`'/opt/minecraftctl'`|minecraftctl安装路径
 |SleepSecond|Unsigned Int|`15`|配置刹车时长(秒)，避免长时间过高的CPU占用
 |WorkSecond|Unsigned Int|`15`|配置工作时长(秒)
