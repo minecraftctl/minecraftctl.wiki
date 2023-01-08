@@ -11,6 +11,7 @@
     * [bukkit](#bukkit "点击查看")
     * [spigot](#spigot "点击查看")
     * [paper](#paper "点击查看")
+* [从服务器插件的选择进行优化](#optimize-from-the-selection-of-server-plug-ins "点击查看")
 
 ## Optimizing from the selection OS
 
@@ -199,3 +200,11 @@ java -server -Xmx最大内存M -Xms初始内存M -Xss512K -Xaggressive -Xalwaysc
 |---|---|---|---|---
 |keep-spawn-loaded|spawn区块是否常驻内存|false|boolean|true
 |optimize-explosions|是否开启爆炸算法优化|true|boolean|false
+
+## Optimize from the selection of server plug-ins
+
+`从服务器插件的选择进行优化`
+
+### [Laggremover](https://www.spigotmc.org/resources/laggremover.6149/ "点击前往")
+
+或许[这里](https://www.zuimc.com/thread-65846-1-1.html "点击前往")会比我讲述的更加清楚
