@@ -66,11 +66,11 @@ Ubuntu是Debian的下游分支, 拥有广泛的软件支持, LTS版本两年一�
 
 `从Java的选择优化`
 
-目前主流的两种Java的实现是我们这里选择OpenJ9和HotSpot
+目前主流的两种Java的实现是OpenJ9和HotSpot
 
 我们这里选择OpenJ9, 因为从某些方面来讲, 它在服务器上会更"快"一些, 我们后续的优化都将围绕J9这个实现来开展
 
-> 如果你发现你的模组服务会在使用OpenJ9的时候出现闪退, 请尝试使用HotSpot
+> 如果你发现你的模组会在使用OpenJ9的时候出现闪退, 请尝试使用HotSpot
 
 ### Optimize from startup parameters
 
