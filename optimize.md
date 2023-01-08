@@ -12,6 +12,7 @@
     * [spigot](#spigot "点击查看")
     * [paper](#paper "点击查看")
 * [从服务器插件的选择进行优化](#optimize-from-the-selection-of-server-plug-ins "点击查看")
+  * [Laggremover](#laggremover "点击查看")
 
 ## Optimizing from the selection OS
 
@@ -204,6 +205,8 @@ java -server -Xmx最大内存M -Xms初始内存M -Xss512K -Xaggressive -Xalwaysc
 ## Optimize from the selection of server plug-ins
 
 `从服务器插件的选择进行优化`
+
+通过插件进行优化也是不错的选择, 使用插件可以做到更加智能的优化!
 
 ### [Laggremover](https://www.spigotmc.org/resources/laggremover.6149/ "点击前往")
 
