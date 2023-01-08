@@ -77,7 +77,7 @@ Ubuntu是Debian的下游分支, 拥有广泛的软件支持, LTS版本两年一�
 `从启动参数优化`
 
 ```bash
-java -server -Xmx最大内存M -Xms最小内存M -Xss512K -Xaggressive -Xalwaysclassgc [-XcompilationThreads4] -Xconmeter:dynamic [-Xgcpolicy:metronome] -Xshareclasses [-Xtune:virtualized] -jar <xxx.jar>
+java -server -Xmx最大内存M -Xms初始内存M -Xss512K -Xaggressive -Xalwaysclassgc [-XcompilationThreads4] -Xconmeter:dynamic [-Xgcpolicy:metronome] -Xshareclasses [-Xtune:virtualized] -jar <xxx.jar>
 ```
 
 <details>
@@ -86,20 +86,60 @@ java -server -Xmx最大内存M -Xms最小内存M -Xss512K -Xaggressive -Xalwaysc
 |参数|含义|示例
 |---|---|---
 |-server|服务器运行模式, 为持久运行优化|java -server <xxx.jar>
-|-Xms|初始堆大小, 一般是物理内存的1/64(<1GB), 和-Xmx一样大可以节省一点CPU资源|java -Xms1024M <xxx.jar>
-|-Xmx|最大堆大小, 一般是物理内存的1/4(<1GB), 不过MC服务端对于内存的要求挺高的, 能用上的都用上吧|java -Xmx2048M <xxx.jar>
-|-Xss|每个线程的堆栈大小, OpenJ9默认是1024KB, 不过另一位服主的帖指出, 对于MC, 512KB足够了|java -Xss512K <xxx.jar>
-|-Xaggressive|更激进的性能优化, OpenJ9的文档指出它会在未来版本作为默认选项|java -Xaggressive <xxx.jar>
-|-Xalwaysclassgc|始终在全局垃圾回收期间执行动态类卸载检查, 减少内存占用|java -Xalwaysclassgc <xxx.jar>
-|-XcompilationThreads4|指定JIT编译器使用的编译线程数, 最高只能设到4, 如果服务器物理核心不足4个, 设置成物理核心的一半|java -XcompilationThreads4 <xxx.jar>
-|-Xconmeter:dynamic|动态检测大对象区或小对象区域的使用情况|java -Xconmeter:dynamic <xxx.jar>
-|-Xgcpolicy:metronome|启用metronome垃圾收集器, 可以让垃圾收集时的瞬卡更短暂。仅支持AIX(没人用这个开MC服吧)和Linux, Windows就不要加了。|java -Xgcpolicy:metronome <xxx.jar>
-|-Xshareclasses|OpenJ9的高速类共享功能, 减少内存占用与启动时间, 适合多个JVM运行相似代码的环境, 或定期重启JVM的环境, 对于群组服非常有用。|java -Xshareclasses <xxx.jar>
-|-Xtune:virtualized|假如你的服务器运行在虚拟化环境中(例如阿里云、腾讯云等等), 使用这一选项可以在空闲时减少OpenJ9 VM CPU消耗, 有可能会略微提升性能与减少内存占用, 不过代价是吞吐量的少量损失。实体机环境不要加! |java -Xtune:virtualized <xxx.jar>
-|-XX:+AggressiveOpts|尽可能的使用更多对性能有帮助的优化功能|java -XX:+AggressiveOpts <xxx.jar>
-|-XX:+UseCompressedOops|指针压缩, 可以减少一定的内存占用(64位才支持)|java -XX:+UseCompressedOops <xxx.jar>
+|-Xms|初始堆大小, 一般是物理内存的1/64(<1GB), 和-Xmx一样大可以节省一点CPU资源|java -Xms1024M -jar <xxx.jar>
+|-Xmx|最大堆大小, 一般是物理内存的1/4(<1GB), 不过MC服务端对于内存的要求挺高的, 能用上的都用上吧|java -Xmx2048M -jar <xxx.jar>
+|-Xss|每个线程的堆栈大小, OpenJ9默认是1024KB, 不过另一位服主的帖指出, 对于MC, 512KB足够了|java -Xss512K -jar <xxx.jar>
+|-Xaggressive|更激进的性能优化, OpenJ9的文档指出它会在未来版本作为默认选项|java -Xaggressive -jar <xxx.jar>
+|-Xalwaysclassgc|始终在全局垃圾回收期间执行动态类卸载检查, 减少内存占用|java -Xalwaysclassgc -jar <xxx.jar>
+|-XcompilationThreads4|指定JIT编译器使用的编译线程数, 最高只能设到4, 如果服务器物理核心不足4个, 设置成物理核心的一半|java -XcompilationThreads4 -jar <xxx.jar>
+|-Xconmeter:dynamic|动态检测大对象区或小对象区域的使用情况|java -Xconmeter:dynamic -jar <xxx.jar>
+|-Xgcpolicy:metronome|启用metronome垃圾收集器, 可以让垃圾收集时的瞬卡更短暂。仅支持AIX(没人用这个开MC服吧)和Linux, Windows就不要加了。|java -Xgcpolicy:metronome -jar <xxx.jar>
+|-Xshareclasses|OpenJ9的高速类共享功能, 减少内存占用与启动时间, 适合多个JVM运行相似代码的环境, 或定期重启JVM的环境, 对于群组服非常有用。|java -Xshareclasses -jar <xxx.jar>
+|-Xtune:virtualized|假如你的服务器运行在虚拟化环境中(例如阿里云、腾讯云等等), 使用这一选项可以在空闲时减少OpenJ9 VM CPU消耗, 有可能会略微提升性能与减少内存占用, 不过代价是吞吐量的少量损失。实体机环境不要加! |java -Xtune:virtualized -jar <xxx.jar>
+|-XX:+AggressiveOpts|尽可能的使用更多对性能有帮助的优化功能|java -XX:+AggressiveOpts -jar <xxx.jar>
+|-XX:+UseCompressedOops|指针压缩, 可以减少一定的内存占用(64位才支持)|java -XX:+UseCompressedOops -jar <xxx.jar>
 
 </details>
+
+```bash
+# 一位朋友(linfon18)提供了这样的一段额外吟唱, 性能要提升不少
+# 如果你正在使用minecraftctl, 可以将其放在minecraftctl.conf的UserExtraParameters字段
+-XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200 -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -XX:-OmitStackTraceInFastThrow -XX:+AlwaysPreTouch -XX:G1NewSizePercent=30 -XX:G1MaxNewSizePercent=40 -XX:G1HeapRegionSize=8M -XX:G1ReservePercent=20 -XX:G1HeapWastePercent=5 -XX:G1MixedGCCountTarget=8 -XX:InitiatingHeapOccupancyPercent=15 -XX:G1MixedGCLiveThresholdPercent=90 -XX:G1RSetUpdatingPauseTimePercent=5 -XX:SurvivorRatio=32 -XX:MaxTenuringThreshold=1 -Dusing.aikars.flags=true -Daikars.new.flags=true
+```
+
+<details>
+<summary>参数含义</summary>
+
+|参数|含义|示例
+|---|---|---
+|-XX:|非Stable参数, 此类参数各个jvm实现会有所不同, 将来可能会随时取消，需要慎重使用|java -XX:+ParallelRefProcEnabled -jar <xxx.jar>
+|-XX:+ParallelRefProcEnabled|GC会花很多时间尝试找出哪些引用能被清理|java -XX:+ParallelRefProcEnabled -jar <xxx.jar>
+|-XX:MaxGCPauseMillis|GC最大可暂停时间，单位毫秒|java -XX:MaxGCPauseMillis=200 -jar <xxx.jar>
+|-XX:+UnlockExperimentalVMOptions|解锁实验参数，允许使用实验性参数，JVM中有些参数不能通过-XX直接复制需要先解锁，比如要使用某些参数的时候，可能不会生效，需要设置这个参数来解锁|java -XX:+UnlockExperimentalVMOptions -jar <xxx.jar>
+|-XX:+DisableExplicitGC|关闭System.gc()触发的FullGC|java -XX:+DisableExplicitGC -jar <xxx.jar>
+|-XX:-OmitStackTraceInFastThrow|省略异常栈信息从而快速抛出, 具体请参考[这篇文章](https://www.jianshu.com/p/cc1bd35466cb "异常栈信息不见了之JVM参数OmitStackTraceInFastThrow")|java -XX:-OmitStackTraceInFastThrow -jar <xxx.jar>
+|-XX:+AlwaysPreTouch|启动时就真正的分配内存|java -XX:+AlwaysPreTouch -jar <xxx.jar>
+|-XX:G1NewSizePercent|缩小堆空间年轻代的占比|java -XX:G1NewSizePercent=30 -jar <xxx.jar>
+|-XX:G1MaxNewSizePercent|减少最大年轻代大小|java -XX:G1MaxNewSizePercent=40 -jar <xxx.jar>
+|-XX:G1HeapRegionSize|缩小堆region空间大小|java -XX:G1HeapRegionSize=8M -jar <xxx.jar>
+|-XX:G1ReservePercent|设置垃圾的占用率|java -XX:G1ReservePercent=20 -jar <xxx.jar>
+|-XX:G1HeapWastePercent|提高mixedGC的频率|java -XX:G1HeapWastePercent=5 -jar <xxx.jar>
+|-XX:G1MixedGCCountTarget|指定一个周期内触发Mixed GC最大次数，默认值8|java -XX:G1MixedGCCountTarget=8 -jar <xxx.jar>
+|-XX:InitiatingHeapOccupancyPercent|通过修改增加自适应 IHOP -XX:-G1UseAdaptiveIHOP。来覆盖掉G1自动计算出的值|java -XX:InitiatingHeapOccupancyPercent=15 -jar <xxx.jar>
+|-XX:G1MixedGCLiveThresholdPercent|通过不将要GC的内容放入候选集合集中来避免收集需要大量时间来收集的区域|java -XX:G1MixedGCLiveThresholdPercent=90 -jar <xxx.jar>
+|-XX:G1RSetUpdatingPauseTimePercent|降低Rset停顿耗时|java -XX:G1RSetUpdatingPauseTimePercent=5 -jar <xxx.jar>
+|-XX:SurvivorRatio|表示Eden:From:To的比值，比如这里配置-XX:SurvivorRatio=3，那么Eden:From:To=3:1:1；这个JVM参数默认是8|java -XX:SurvivorRatio=32 -jar <xxx.jar>
+|-XX:MaxTenuringThreshold|设置垃圾的最大年龄. 默认为15 . 最大也是15,在jdk8中. 范围为 0到15.|java -XX:MaxTenuringThreshold=1 -jar <xxx.jar>
+|-Dusing.aikars.flags|尚未知其含义|java -Dusing.aikars.flags=true -jar <xxx.jar>
+|-Daikars.new.flags|尚未知其含义|java -Daikars.new.flags=true -jar <xxx.jar>
+
+</details>
+
+本章节参考文章:
+
+- [JVM所有参数一览](https://www.jianshu.com/p/f5b3128c20f4 "点击查看")
+- [JVMG1垃圾回收器调优该从哪里开始？](https://juejin.cn/post/6986996980887060488 "点击查看")
+- [JVM常用基础参数MaxTenuringThreshold详解](https://blog.csdn.net/qq_33229669/article/details/106105840 "点击查看")
 
 ### Optimize from configuration file
 
