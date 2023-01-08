@@ -117,6 +117,7 @@ java -server -Xmx最大内存M -Xms最小内存M -Xss512K -Xaggressive -Xalwaysc
 |---|---|---|---|---
 |view-distance|视距|4-6|int|10
 |generate-structures|生成特殊结构|无|boolean|true
+|use-native-transport|是否使用针对Linux平台的数据包收发优化。此选项仅会在Linux平台上生成。|true|boolean|true
 
 #### Optimized through third-party core configuration
 
