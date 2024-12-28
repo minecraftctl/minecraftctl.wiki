@@ -20,7 +20,7 @@ sudo mv jdk8u432-b06-jre /usr/lib/jvm/
 ## 安装 minecraft server
 `注意: 请使用普通用户运行和安装 minecraft server 避免引入额外的风险`
 
-接下来是使用 minecraftctl 安装 1.16.5 版本的 minecraft server:
+接下来是使用 minecraftctl 安装 1.16.5 版本的 minecraft server, 你不需要指定 Java 的路径, 在安装时 minecraftctl 会自动查找计算机上安装的 JVM 并为您挑选一个合适的:
 
 ```bash
 mkdir -p ~/Minecraft
